@@ -1,0 +1,39 @@
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+# See more config options https://github.com/foundry-rs/foundry/tree/master/crates/config
+
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+fs_permissions = [{ access = "write", path = "./deployment_testnet.md" }, { access = "write", path = "./deployment.md" }]
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@forge-std/=lib/forge-std/src/"
+]
+
+[profile.default.model_checker.contracts]
+"src/ChainChatENS.sol" = ["ChainChatENS"]
+"src/ChainChatFriends.sol" = ["ChainChatFriends"]
+"src/ChainChatGroups.sol" = ["ChainChatGroups"]
+"src/ChatToken.sol" = ["ChatToken"]
+
+
+[etherscan]
+polygon = { key = "${POLYGONSCAN_API_KEY}" }
+ethereum = { key = "${ETHERSCAN_API_KEY}" }
+
+[rpc_endpoints]
+ethereum = "https://eth-mainnet.g.alchemy.com/v2/${ALCHEMY_API_KEY}"
+polygon = "https://polygon-mainnet.g.alchemy.com/v2/${ALCHEMY_API_KEY}"
+mumbai = "https://polygon-mumbai.g.alchemy.com/v2/${ALCHEMY_API_KEY}"
+sepolia = "https://eth-sepolia.g.alchemy.com/v2/${ALCHEMY_API_KEY}"
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true
+
+
+
+
